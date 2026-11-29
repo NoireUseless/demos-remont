@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ремонт квартир во Владивостоке: 8 компаний к обзвону</title>
+<meta name="description" content="Панель утреннего обзвона: восемь ремонтных компаний Владивостока, готовые демо-сайты с калькулятором сметы, телефоны и статусы звонков.">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F0E8'/%3E%3Cpath d='M14 50V14h20l16 18-16 18H14Z' fill='none' stroke='%23D2472B' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8; --card:#FBF9F3; --ink:#17191C; --ink-2:#2B2D31;
+    --muted:#6B6A63; --faint:#8E8B81; --line:#DAD5C8; --line-strong:#C4BEB0;
+    --accent:#D2472B; --accent-soft:#F6E2DA;
+    --green:#2F6B4F; --green-soft:#DFEBE3;
+    --blue:#2B5C8A; --blue-soft:#DEE8F1;
+    --amber:#8A6218; --amber-soft:#F3E8CE;
+    --gray:#6E6B65; --gray-soft:#E7E4DC;
+    --display:'Bricolage Grotesque','Golos Text',system-ui,sans-serif;
+    --body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+    --r:3px; --ease:cubic-bezier(.22,.61,.24,1);
+    --shadow:0 1px 0 rgba(23,25,28,.04), 0 18px 40px -30px rgba(23,25,28,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:linear-gradient(rgba(23,25,28,.028) 1px,transparent 1px);background-size:100% 34px}
+  h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+  .mono{font-family:var(--mono);font-size:11px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* шапка */
+  .top{position:sticky;top:0;z-index:40;background:rgba(243,240,232,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-strong)}
+  .top__in{display:flex;align-items:center;gap:16px;min-height:62px;padding-block:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1;letter-spacing:-.015em}
+  .brand__mark{width:26px;height:26px;flex:none}
+  .brand small{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+  .top__right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .date{display:none;text-align:right;line-height:1.3}
+  @media (min-width:760px){.date{display:block}}
+  .date b{display:block;font-family:var(--display);font-size:14px;font-weight:700}
+  .date span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .reset{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card);transition:border-color .18s var(--ease),color .18s var(--ease)}
+  .reset:hover{border-color:var(--accent);color:var(--accent)}
+  .reset svg{width:13px;height:13px}
+
+  /* первый экран */
+  .hero{padding-block:clamp(34px,6vw,68px) clamp(26px,4vw,44px)}
+  .kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--accent)}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,68px);line-height:.98;letter-spacing:-.03em;max-width:17ch;text-wrap:balance}
+  h1 span{color:var(--accent)}
+  .hero__lead{margin-top:22px;max-width:62ch;font-size:clamp(15px,1.4vw,18px);color:var(--ink-2)}
+  .hero__lead + .hero__lead{margin-top:10px;color:var(--muted);font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;margin-top:32px;background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--card);padding:16px 16px 14px}
+  .stat b{display:block;font-family:var(--display);font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .progress{margin-top:22px;padding:18px;border:1px solid var(--line-strong);background:var(--card);box-shadow:var(--shadow)}
+  .progress__row{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px}
+  .progress__label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .progress__label b{font-size:13px;color:var(--ink);letter-spacing:0}
+  .progress__bar{position:relative;height:6px;margin-top:12px;background:var(--gray-soft);overflow:hidden}
+  .progress__bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--green);transition:width .3s var(--ease)}
+  .progress__bar i + i{background:var(--blue);top:auto;bottom:0;height:2px}
+
+  /* сценарий */
+  .script{display:grid;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);margin-bottom:clamp(38px,6vw,64px)}
+  @media (min-width:860px){.script{grid-template-columns:.9fr 1.4fr}}
+  .script__intro{background:var(--ink);color:#F3F0E8;padding:clamp(20px,3vw,30px)}
+  .script__intro h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,27px);line-height:1.06;letter-spacing:-.02em;margin-top:10px}
+  .script__intro p{margin-top:12px;font-size:14px;line-height:1.55;color:#C9C5B9;max-width:34ch}
+  .script__intro .mono{color:#A9A498}
+  .script__steps{display:grid;gap:0;background:var(--card)}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:18px clamp(18px,3vw,28px);border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.04em;padding-top:3px}
+  .step h3{font-size:15px;font-weight:600;line-height:1.35}
+  .step p{margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+  /* карточки лидов */
+  .leads__head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;padding-bottom:14px;border-bottom:1px solid var(--line-strong);margin-bottom:22px}
+  .leads__head h2{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1}
+  .leads__head p{font-size:13.5px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;gap:18px;padding-bottom:clamp(44px,6vw,72px)}
+  @media (min-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .lead{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-strong);box-shadow:var(--shadow);padding:clamp(18px,2.4vw,24px)}
+  .lead::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:4px;background:var(--line-strong);transition:background-color .2s var(--ease)}
+  .lead.is-called::before{background:var(--green)}
+  .lead.is-refused::before{background:var(--gray)}
+  .lead.is-thinking::before{background:var(--amber)}
+  .lead__top{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start}
+  .lead__num{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--faint);padding-top:5px}
+  .lead h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.3vw,25px);line-height:1.08;letter-spacing:-.02em}
+  .lead__niche{margin-top:5px;font-size:13px;line-height:1.4;color:var(--muted)}
+  .rating{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;white-space:nowrap}
+  .rating b{display:inline-flex;align-items:center;gap:4px;font-family:var(--display);font-size:17px;font-weight:700}
+  .rating b svg{width:12px;height:12px;fill:var(--accent)}
+  .rating span{margin-top:2px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--faint);text-transform:uppercase}
+  .lead__addr{display:flex;align-items:flex-start;gap:7px;margin-top:14px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+  .lead__addr svg{width:13px;height:13px;flex:none;margin-top:2px;stroke:var(--accent)}
+  .lead__addr a{border-bottom:1px solid var(--line-strong);transition:border-color .18s var(--ease)}
+  .lead__addr a:hover{border-color:var(--accent)}
+  .phones{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .phones a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:600;transition:border-color .18s var(--ease),background-color .18s var(--ease)}
+  .phones a:hover{border-color:var(--ink);background:#fff}
+  .phones a svg{width:13px;height:13px;stroke:var(--muted)}
+  .lead__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);transition:border-color .18s var(--ease),color .18s var(--ease)}
+  .chip svg{width:12px;height:12px}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip--wa:hover{color:var(--green);border-color:var(--green)}
+  .chip--tg:hover{color:var(--blue);border-color:var(--blue)}
+  .lead__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line-strong);border-radius:var(--r);font-size:13.5px;font-weight:600;line-height:1.1;text-align:center;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+  .btn svg{width:14px;height:14px;flex:none}
+  .btn--primary{background:var(--ink);border-color:var(--ink);color:#F7F4EC}
+  .btn--primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn--ghost{background:transparent;color:var(--ink-2)}
+  .btn--ghost:hover{border-color:var(--ink)}
+  .btn[data-copied="1"]{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+
+  .statuses{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-strong)}
+  .statuses legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .status{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px 0 8px;border:1px solid var(--line);background:var(--paper);font-size:12px;color:var(--muted);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease);user-select:none}
+  .status input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .status__box{position:relative;display:block;width:14px;height:14px;flex:none;border:1px solid var(--line-strong);background:#fff}
+  .status__box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(40deg) scale(.5);opacity:0;transition:opacity .12s var(--ease),transform .12s var(--ease)}
+  .status input:checked ~ .status__box::after{opacity:1;transform:rotate(40deg) scale(1)}
+  .status input:focus-visible ~ .status__box{outline:2px solid var(--accent);outline-offset:2px}
+  .status:hover{border-color:var(--line-strong);color:var(--ink-2)}
+  .status[data-status="called"]:has(input:checked){background:var(--green-soft);border-color:#B7CCBE;color:var(--green)}
+  .status[data-status="sent"]:has(input:checked){background:var(--blue-soft);border-color:#B9C9D8;color:var(--blue)}
+  .status[data-status="thinking"]:has(input:checked){background:var(--amber-soft);border-color:#DDCBA4;color:var(--amber)}
+  .status[data-status="refused"]:has(input:checked){background:var(--gray-soft);border-color:#C9C5BA;color:var(--gray)}
+  .status input:checked ~ .status__box{border-color:currentColor}
+
+  /* служебные панели */
+  .note{display:grid;gap:14px;align-items:start;margin-bottom:22px;padding:16px 18px;border:1px solid var(--line-strong);background:var(--accent-soft)}
+  @media (min-width:760px){.note{grid-template-columns:150px 1fr}}
+  .note b{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding-top:2px}
+  .note p{font-size:13.5px;line-height:1.55;color:var(--ink-2);max-width:88ch}
+  .note p + p{margin-top:6px}
+
+  /* подвал */
+  .foot{border-top:1px solid var(--line-strong);padding-block:24px 40px;background:var(--paper)}
+  .foot__grid{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-start}
+  .foot p{font-size:12.5px;line-height:1.6;color:var(--muted);max-width:76ch}
+  .foot p + p{margin-top:6px}
+  .foot a{border-bottom:1px solid var(--line-strong)}
+  .foot a:hover{border-color:var(--accent);color:var(--accent)}
+  .foot__meta{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+
+  /* уведомление */
+  .toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,16px);max-width:calc(100vw - 32px);padding:11px 16px;background:var(--ink);color:#F7F4EC;font-size:13px;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:879px){
+    body{background-size:100% 30px}
+    .lead__top{grid-template-columns:26px minmax(0,1fr) auto;gap:9px}
+    .lead__num{font-size:10px}
+  }
+  @media (max-width:420px){
+    .status{font-size:11.5px;padding-right:8px}
+    .phones a{font-size:13px}
+    .lead__top{grid-template-columns:minmax(0,1fr) auto}
+    .lead__num{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#17191C" stroke-width="3"/><path d="M15 49V15h19l15 17-15 17H15Z" fill="none" stroke="#D2472B" stroke-width="5"/></svg>
+      <span>Ремонт Владивосток<small>панель обзвона</small></span>
+    </a>
+    <div class="top__right">
+      <div class="date"><b>Понедельник, 30 ноября</b><span>8 компаний к обзвону</span></div>
+      <button class="reset" type="button" id="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.3"/><path d="M3 4v7h7"/></svg>
+        Сброс
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="h1">
+    <p class="kicker mono">Утренний обзвон · завтра, понедельник</p>
+    <h1 id="h1">Восемь компаний.<br><span>Один спокойный обзвон.</span></h1>
+    <p class="hero__lead">У всех восемь есть карточка в 2ГИС и нет своего сайта. Демо уже собраны: откройте ссылку на телефоне и покажите калькулятор сметы. Разговор занимает минуту, решение принимает владелец.</p>
+    <p class="hero__lead">Сначала звонок, потом ссылка в мессенджер. Не наоборот: сообщение без звонка обычно остаётся непрочитанным.</p>
+
+    <div class="stats" aria-label="Сводка по лидам">
+      <div class="stat"><b>8</b><span>компаний</span></div>
+      <div class="stat"><b>4,96</b><span>средний рейтинг</span></div>
+      <div class="stat"><b>317</b><span>отзывов в 2ГИС</span></div>
+      <div class="stat"><b>8 из 8</b><span>без своего сайта</span></div>
+    </div>
+
+    <div class="progress" aria-label="Прогресс обзвона">
+      <div class="progress__row">
+        <span class="progress__label">Позвонил: <b id="cnt-called">0 / 8</b></span>
+        <span class="progress__label">Скинул ссылку: <b id="cnt-sent">0 / 8</b></span>
+        <span class="progress__label">Думает: <b id="cnt-thinking">0</b></span>
+        <span class="progress__label">Отказ: <b id="cnt-refused">0</b></span>
+      </div>
+      <div class="progress__bar" role="img" aria-label="Заполнение по звонкам и отправленным ссылкам">
+        <i id="bar-called"></i><i id="bar-sent"></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="script-title">
+    <div class="script">
+    <div class="script__intro">
+      <p class="mono">Сценарий на 40 секунд</p>
+      <h2 id="script-title">Не продавайте сайт. Покажите расчёт.</h2>
+      <p>Владельцу ремонтной компании не нужен ещё один подрядчик по сайтам. Ему нужно, чтобы клиент не спрашивал «сколько будет стоить» в первом сообщении.</p>
+    </div>
+    <div class="script__steps">
+      <div class="step">
+        <b>01</b>
+        <div><h3>Спросите, удобно ли 40 секунд</h3><p>Если человек в цеху или на объекте, договоритесь на конкретное время и перезвоните. Так лучше, чем говорить в шум.</p></div>
+      </div>
+      <div class="step">
+        <b>02</b>
+        <div><h3>Откройте демо на телефоне</h3><p>Поставьте 60 м², вторичку и капитальный ремонт. Назовите сумму и срок. Спросите, похоже ли это на их порядок цен.</p></div>
+      </div>
+      <div class="step">
+        <b>03</b>
+        <div><h3>Отправьте ссылку в WhatsApp или Telegram</h3><p>Скажите, что сайт можно забрать себе: с их адресом, телефонами и ценами. Замер и уточнение сметы остаются на их стороне.</p></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="leads-title">
+    <div class="leads__head">
+      <h2 id="leads-title">Карточки компаний</h2>
+      <p>Данные 2ГИС на 29.11.2026 · телефоны кликабельные</p>
+    </div>
+
+    <div class="note">
+      <b>Про цену</b>
+      <div>
+        <p>В калькуляторе ориентир по площади, типу помещения и уровню отделки. Это не коммерческое предложение и не замена замеру. Так и говорите: «точная смета после выезда, здесь вилка по рынку».</p>
+        <p>Ссылки на демо открываются с телефона. Если интернет в цеху слабый, отправьте ссылку в мессенджер и попросите посмотреть позже.</p>
+      </div>
+    </div>
+
+    <div class="grid" id="leads"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p>Демо-сайты сделаны как образец для переговоров. Они не являются официальными сайтами компаний, цены в калькуляторах ориентировочные, фотографии иллюстративные.</p>
+      <p>Данные компаний: <a href="https://2gis.ru/vladivostok" target="_blank" rel="noopener">2ГИС Владивосток</a>, выгрузка 29.11.2026. Статусы звонков хранятся только в этом браузере.</p>
+    </div>
+    <div class="foot__meta">demos-remont · 2026</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var BASE = 'https://noireuseless.github.io/demos-remont/';
+  var STORE = 'demos-remont-call-status-v1';
+
+  var LEADS = [
+    {slug:'shtukatur-vl', name:'Штукатур Вл', niche:'Механизированная штукатурка и стяжка', rating:'4,7', reviews:182, address:'ул. Завойко, 1Б к2', phones:['+78001017687'], phoneLabels:['+7 800 101-76-87'], wa:'79057281728', tg:'shtukaturvl', tgUrl:'https://t.me/shtukaturvl', dgis:'https://2gis.ru/vladivostok/firm/70000001083471853'},
+    {slug:'master-byt', name:'Мастер Быт', niche:'Ремонт квартир под ключ', rating:'5,0', reviews:79, address:'ул. Цимлянская, 30/1', phones:['+79084533074','+79084533068'], phoneLabels:['+7 908 453-30-74','+7 908 453-30-68'], wa:'79084533068', tg:'masterbyt_vl', tgUrl:'https://t.me/masterbyt_vl', dgis:'https://2gis.ru/vladivostok/firm/70000001078929350'},
+    {slug:'greef-stroy', name:'Greef Stroy', niche:'Ремонт и отделка', rating:'4,9', reviews:20, address:'ул. Калинина, 166 ст1', phones:['+79841555050','+79397784591'], phoneLabels:['+7 984 155-50-50','+7 939 778-45-91'], wa:'79841555050', tg:'+79841555050', tgUrl:'https://t.me/+79841555050', dgis:'https://2gis.ru/vladivostok/firm/70000001066006137'},
+    {slug:'reshenie', name:'Reshenie', niche:'Комплексный ремонт квартир', rating:'5,0', reviews:9, address:'ул. Выселковая, 40', phones:['+79940058005'], phoneLabels:['+7 994 005-80-05'], wa:'79940058005', tg:'+79940058005', tgUrl:'https://t.me/+79940058005', dgis:'https://2gis.ru/vladivostok/firm/70000001101452395'},
+    {slug:'remont-prostranstva', name:'Ремонт пространства', niche:'Современный ремонт и отделка', rating:'5,0', reviews:9, address:'ул. Нерчинская, 14', phones:['+79532046888'], phoneLabels:['+7 953 204-68-88'], wa:'79532046888', tg:'+79532046888', tgUrl:'https://t.me/+79532046888', dgis:'https://2gis.ru/vladivostok/firm/70000001115181044'},
+    {slug:'arhi-plus', name:'Архи Плюс', niche:'Дизайн интерьера и ремонт под ключ', rating:'5,0', reviews:8, address:'пр-т Острякова, 5', phones:['+79025241749','+79247302750'], phoneLabels:['+7 902 524-17-49','+7 924 730-27-50'], wa:'79025241749', tg:'+79025241749', tgUrl:'https://t.me/+79025241749', dgis:'https://2gis.ru/vladivostok/firm/70000001021610935'},
+    {slug:'stroim-vse-25', name:'Строим Всё 25', niche:'Строительство и ремонт под ключ', rating:'5,0', reviews:5, address:'ул. Пограничная, 12а', phones:['+79140766880'], phoneLabels:['+7 914 076-68-80'], wa:'79140766880', tg:'stroimvse25', tgUrl:'https://t.me/stroimvse25', dgis:'https://2gis.ru/vladivostok/firm/70000001099221316'},
+    {slug:'kod-remonta', name:'Код ремонта', niche:'Ремонтно-строительная компания', rating:'5,0', reviews:5, address:'ул. Выселковая, 12Б', phones:['+79143404666','+79143403666'], phoneLabels:['+7 914 340-46-66','+7 914 340-36-66'], wa:'79143403666', tg:'+79143404666', tgUrl:'https://t.me/+79143404666', dgis:'https://2gis.ru/vladivostok/firm/70000001103736815'}
+  ];
+
+  var MESSAGES = {
+    'shtukatur-vl':'Здравствуйте. Собрал для «Штукатур Вл» демо-сайт с калькулятором сметы: ' + BASE + 'shtukatur-vl/. Там механизированная штукатурка, стяжка и расчёт по м². Посмотрите с телефона. Если формат подходит, передам сайт вам и поставлю ваши цены.',
+    'master-byt':'Здравствуйте. Сделал демо-сайт для «Мастер Быт» с калькулятором ремонта под ключ: ' + BASE + 'master-byt/. Указал Цимлянскую 30/1, оба телефона и смету по четырём уровням отделки. Посмотрите с телефона. Если понравится, отдам сайт вам.',
+    'greef-stroy':'Здравствуйте. Собрал демо-сайт для Greef Stroy: ' + BASE + 'greef-stroy/. Там ремонт и отделка, Калинина 166 ст1, два номера и расчёт сметы. Посмотрите с телефона. Если формат подходит, настрою цены и передам сайт вам.',
+    'reshenie':'Здравствуйте. Сделал демо-сайт для Reshenie с калькулятором комплексного ремонта: ' + BASE + 'reshenie/. Указал Выселковую 40, рейтинг 5,0 и расчёт по четырём уровням отделки. Посмотрите с телефона. Если понравится, заберёте сайт себе.',
+    'remont-prostranstva':'Здравствуйте. Собрал демо-сайт для «Ремонт пространства»: ' + BASE + 'remont-prostranstva/. Там современная отделка, Нерчинская 14 и калькулятор сметы. Посмотрите с телефона. Если формат подходит, передам сайт вам и подставлю ваши расценки.',
+    'arhi-plus':'Здравствуйте. Сделал демо-сайт для «Архи Плюс»: ' + BASE + 'arhi-plus/. Дизайн интерьера, ремонт под ключ, Острякова 5, оба телефона и e-mail. Посмотрите с телефона. Если понравится, отдам сайт вам и настрою под ваши проекты.',
+    'stroim-vse-25':'Здравствуйте. Собрал демо-сайт для «Строим Всё 25»: ' + BASE + 'stroim-vse-25/. Там строительство и ремонт под ключ, Пограничная 12а и расчёт сроков. Посмотрите с телефона. Если формат подходит, передам сайт вам.',
+    'kod-remonta':'Здравствуйте. Сделал демо-сайт для «Код ремонта»: ' + BASE + 'kod-remonta/. Смета и график в одном экране, Выселковая 12Б, оба телефона. Посмотрите с телефона. Если понравится, заберёте сайт себе и поставите свои цены.'
+  };
+
+  var STATUSES = [
+    {key:'called', label:'Позвонил', color:'green'},
+    {key:'sent', label:'Скинул в TG/WA', color:'blue'},
+    {key:'thinking', label:'Думает', color:'amber'},
+    {key:'refused', label:'Отказ', color:'gray'}
+  ];
+
+  var root = document.getElementById('leads');
+  var toast = document.getElementById('toast');
+  var toastTimer = 0;
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; });
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE);
+      if(!raw) return {};
+      var data = JSON.parse(raw);
+      return data && typeof data === 'object' ? data : {};
+    }catch(e){ return {}; }
+  }
+
+  var state = load();
+
+  function save(){
+    try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){}
+  }
+
+  function statusesMarkup(slug){
+    return STATUSES.map(function(s){
+      var id = slug + '-' + s.key;
+      return '<label class="status" data-status="' + s.key + '" for="' + id + '">' +
+        '<input type="checkbox" id="' + id + '" data-slug="' + slug + '" data-key="' + s.key + '">' +
+        '<span class="status__box" aria-hidden="true"></span>' + esc(s.label) + '</label>';
+    }).join('');
+  }
+
+  function cardMarkup(lead, i){
+    var num = String(i + 1).padStart(2, '0');
+    var phones = lead.phones.map(function(tel, j){
+      return '<a href="tel:' + tel + '" aria-label="Позвонить: ' + esc(lead.phoneLabels[j]) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>' +
+        esc(tel) + '</a>';
+    }).join('');
+    var demo = BASE + lead.slug + '/';
+    return '<article class="lead" data-slug="' + lead.slug + '">' +
+      '<div class="lead__top">' +
+        '<span class="lead__num">' + num + '</span>' +
+        '<div><h3>' + esc(lead.name) + '</h3><p class="lead__niche">' + esc(lead.niche) + '</p></div>' +
+        '<div class="rating" aria-label="Рейтинг ' + lead.rating + ', ' + lead.reviews + ' отзывов"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9Z"/></svg>' + lead.rating + '</b><span>' + lead.reviews + ' отз.</span></div>' +
+      '</div>' +
+      '<p class="lead__addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="' + lead.dgis + '" target="_blank" rel="noopener">Владивосток, ' + esc(lead.address) + '</a></p>' +
+      '<div class="phones">' + phones + '</div>' +
+      '<div class="lead__links">' +
+        '<a class="chip chip--wa" href="https://wa.me/' + lead.wa + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.9 12.1l-.4.6.6 2.2-2.3-.6-.6.3A8 8 0 1 1 12 4Zm-3.4 4c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.7.8 3.2.7.5 0 1.6-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.2l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5 0-.2-.1-.9-.3-1.7-1.1a6 6 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.4-.3-.4-.5-.4h-.1Z"/></svg>WhatsApp</a>' +
+        '<a class="chip chip--tg" href="' + lead.tgUrl + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 4.3 18.5 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.2-.4.4-.9.4l.3-4.7 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.2 2 11.8c-1-.3-1-1 .2-1.5l18-7c.8-.3 1.5.2 1.4 1Z"/></svg>Telegram</a>' +
+        '<a class="chip" href="' + lead.dgis + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 13 2-3.5 4 4.5 2-3"/></svg>2ГИС</a>' +
+      '</div>' +
+      '<div class="lead__actions">' +
+        '<a class="btn btn--primary" href="' + demo + '" target="_blank" rel="noopener">Открыть демо<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
+        '<button class="btn btn--ghost" type="button" data-copy="' + lead.slug + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Скопировать сообщение</button>' +
+      '</div>' +
+      '<fieldset class="statuses"><legend>Статус звонка</legend>' + statusesMarkup(lead.slug) + '</fieldset>' +
+      '</article>';
+  }
+
+  root.innerHTML = LEADS.map(cardMarkup).join('');
+
+  function setCardState(slug){
+    var card = root.querySelector('.lead[data-slug="' + slug + '"]');
+    if(!card) return;
+    var s = state[slug] || {};
+    card.classList.toggle('is-called', !!s.called);
+    card.classList.toggle('is-thinking', !!s.thinking);
+    card.classList.toggle('is-refused', !!s.refused);
+  }
+
+  function updateProgress(){
+    var c = {called:0, sent:0, thinking:0, refused:0};
+    LEADS.forEach(function(l){
+      var s = state[l.slug] || {};
+      Object.keys(c).forEach(function(k){ if(s[k]) c[k]++; });
+    });
+    document.getElementById('cnt-called').textContent = c.called + ' / 8';
+    document.getElementById('cnt-sent').textContent = c.sent + ' / 8';
+    document.getElementById('cnt-thinking').textContent = String(c.thinking);
+    document.getElementById('cnt-refused').textContent = String(c.refused);
+    document.getElementById('bar-called').style.width = (c.called / 8 * 100) + '%';
+    var barSent = document.getElementById('bar-sent');
+    barSent.style.width = (c.sent / 8 * 100) + '%';
+  }
+
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 2200);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  root.addEventListener('change', function(e){
+    var input = e.target.closest('input[type="checkbox"][data-key]');
+    if(!input) return;
+    var slug = input.getAttribute('data-slug');
+    var key = input.getAttribute('data-key');
+    if(!state[slug]) state[slug] = {};
+    state[slug][key] = input.checked;
+    if(input.checked && key === 'refused'){
+      ['called','sent','thinking'].forEach(function(k){
+        state[slug][k] = false;
+        var el = root.querySelector('input[data-slug="' + slug + '"][data-key="' + k + '"]');
+        if(el) el.checked = false;
+      });
+    }
+    if(input.checked && key === 'called'){
+      state[slug].refused = false;
+      var r = root.querySelector('input[data-slug="' + slug + '"][data-key="refused"]');
+      if(r) r.checked = false;
+    }
+    setCardState(slug);
+    updateProgress();
+    save();
+  });
+
+  root.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    var slug = btn.getAttribute('data-copy');
+    var text = MESSAGES[slug] || '';
+    var old = btn.innerHTML;
+    copyText(text).then(function(ok){
+      if(ok === false){
+        showToast('Не удалось скопировать. Выделите текст вручную.');
+        return;
+      }
+      btn.setAttribute('data-copied', '1');
+      btn.textContent = 'Текст скопирован';
+      showToast('Текст для ' + (LEADS.filter(function(l){ return l.slug === slug; })[0] || {}).name + ' скопирован');
+      setTimeout(function(){
+        btn.removeAttribute('data-copied');
+        btn.innerHTML = old;
+      }, 2400);
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!window.confirm('Сбросить все статусы обзвона?')) return;
+    state = {};
+    save();
+    root.querySelectorAll('input[type="checkbox"]').forEach(function(i){ i.checked = false; });
+    LEADS.forEach(function(l){ setCardState(l.slug); });
+    updateProgress();
+    showToast('Статусы сброшены');
+  });
+
+  // восстановление
+  LEADS.forEach(function(l){
+    var s = state[l.slug] || {};
+    Object.keys(s).forEach(function(k){
+      if(!s[k]) return;
+      var el = root.querySelector('input[data-slug="' + l.slug + '"][data-key="' + k + '"]');
+      if(el) el.checked = true;
+    });
+    setCardState(l.slug);
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>

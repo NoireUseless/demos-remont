@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191C'/%3E%3Cpath d='M16 48V16h16l16 16-16 16H16Z' fill='none' stroke='%23F3F0E8' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Строим Всё 25: строительство и ремонт под ключ во Владивостоке</title>
+<meta name="description" content="Строительство домов и ремонт квартир во Владивостоке. Свои бригады, прораб, график работ и смета до начала. Пограничная 12а, +7 914 076-68-80.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Golos+Text:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F1EEE7;
+  --ink: #14161A;
+  --yellow: #F2C230;
+  --red: #D2452F;
+  --muted: #57534A;
+  --soft: #C8C3B6;
+  --line-soft: rgba(20, 22, 26, 0.18);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Golos Text", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input { font: inherit; }
+h1, h2, h3, .display {
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; }
+.mono {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.wrap { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 16px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.calc-sec :focus-visible,
+.guarantee :focus-visible,
+.site-foot :focus-visible { outline-color: var(--yellow); }
+section[id] { scroll-margin-top: 92px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn svg { flex: none; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-y { background: var(--yellow); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ghost { background: transparent; }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: 10px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+.top-in {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 74px;
+  padding: 10px 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: none;
+}
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.logo-word {
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+}
+.nav a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--ink); }
+.top-act { display: flex; align-items: center; gap: 14px; }
+.top-tel {
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top-tel:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hazard {
+  height: 7px;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 12px, var(--yellow) 12px 24px);
+}
+
+.hero { padding: 58px 0 70px; position: relative; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: start;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--ink);
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+  display: inline-block;
+}
+.hero h1 {
+  font-size: clamp(30px, 4.6vw, 58px);
+  line-height: 0.98;
+  margin-bottom: 26px;
+}
+.mark {
+  background: var(--yellow);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.08em;
+  box-shadow: 0 0 0 2px var(--yellow);
+  white-space: nowrap;
+}
+.lead {
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #34322D;
+  margin-bottom: 28px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 28px;
+}
+.fact { padding: 14px 14px 14px 0; }
+.fact + .fact { border-left: 2px solid var(--ink); padding-left: 16px; }
+.fact-val {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.fact-lab {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hero-media { position: relative; padding: 0 14px 14px 0; margin: 6px 0 0; }
+.hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 14px 0 0 14px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+}
+.frame {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: #D8D2C4;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, #C9C3B4 0 18px, #D8D2C4 18px 36px);
+}
+.frame img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+}
+.frame img.is-missing { display: none; }
+.hero-media .tape {
+  position: absolute;
+  left: -10px;
+  bottom: 0;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+.tape {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 6px 11px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(20, 22, 26, 0.24);
+}
+.hero-media-note {
+  position: absolute;
+  right: 0;
+  bottom: -30px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sec { padding: 80px 0; }
+.sec-head {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 280px;
+  gap: 26px;
+  align-items: end;
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+  margin-bottom: 34px;
+}
+.sec-no {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+.sec-no::before { content: ""; width: 26px; height: 2px; background: var(--ink); flex: none; }
+.sec-head h2 { font-size: clamp(28px, 3.6vw, 44px); }
+.sec-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+  padding-bottom: 4px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.card {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.card:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--ink); }
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.card h3 { font-size: clamp(21px, 2.2vw, 29px); margin-bottom: 12px; }
+.card p { font-size: 15px; line-height: 1.5; color: #3B3934; margin-bottom: 16px; }
+.card ul {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.card li { display: flex; align-items: baseline; gap: 8px; }
+.card li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  flex: none;
+  transform: translateY(-1px);
+}
+.card-price {
+  margin-top: auto;
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-price span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card-price b {
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.card-dark { background: var(--ink); color: var(--paper); }
+.card-dark .card-top { border-bottom-color: var(--paper); }
+.card-dark h3 { color: var(--yellow); }
+.card-dark p { color: var(--soft); }
+.card-dark .card-price { border-top-color: var(--paper); }
+.card-dark .card-price b { color: var(--yellow); }
+.card-dark .card-price span { color: #A8A398; }
+.card-dark li::before { background: var(--yellow); border-color: var(--yellow); }
+.card-dark:hover { box-shadow: 6px 6px 0 var(--yellow); }
+
+.calc-sec { background: var(--ink); color: var(--paper); padding: 80px 0; }
+.calc-sec .sec-head { border-top-color: var(--paper); }
+.calc-sec .sec-no::before { background: var(--yellow); }
+.calc-sec .sec-no { color: var(--yellow); }
+.calc-sec .sec-head h2 { color: var(--paper); }
+.calc-sec .sec-note { color: #A8A398; }
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 40px;
+  align-items: start;
+}
+.field { margin-bottom: 30px; min-width: 0; }
+.field:last-child { margin-bottom: 0; }
+fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
+.field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.field label, .field legend {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  padding: 0;
+}
+.field .hint {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #8E897E;
+}
+.area-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  border-bottom: 2px solid var(--paper);
+  padding-bottom: 4px;
+  margin-bottom: 18px;
+}
+.area-box input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--paper);
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: clamp(44px, 5vw, 62px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  padding: 0;
+  appearance: textfield;
+}
+.area-box input::-webkit-outer-spin-button,
+.area-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.area-box .unit {
+  font-size: 13px;
+  color: var(--yellow);
+  padding-bottom: 9px;
+  white-space: nowrap;
+}
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #3A3A38;
+  border: 1px solid #6B675E;
+  cursor: pointer;
+  margin: 0;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--yellow);
+  cursor: grab;
+}
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: grab;
+}
+.range:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 9px;
+  color: #8E897E;
+  letter-spacing: 0.06em;
+}
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { position: relative; display: block; }
+.opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 2px solid #4A4A46;
+  color: #D8D3C8;
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.opt span:hover { border-color: var(--paper); }
+.opt input:checked + span {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+}
+.opt input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.result {
+  position: relative;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 36px 30px 30px;
+  outline: 2px solid var(--yellow);
+  outline-offset: 6px;
+}
+.result::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 12px, var(--yellow) 12px 24px);
+}
+.result .tape {
+  position: absolute;
+  top: -15px;
+  right: 18px;
+  transform: rotate(3deg);
+  font-size: 8px;
+}
+.res-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.res-sum {
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.res-days {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 7px 10px;
+  margin-bottom: 18px;
+}
+.res-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #3A3833;
+  border-top: 2px solid rgba(20, 22, 26, 0.3);
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+.res-actions { display: grid; gap: 8px; }
+.res-actions .btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+}
+.res-actions .btn:hover { box-shadow: 4px 4px 0 var(--ink); }
+.btn-outline-ink { background: transparent; color: var(--ink); border-color: var(--ink); }
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--ink);
+  font-size: 15px;
+}
+.price-table thead th {
+  background: var(--yellow);
+  color: var(--ink);
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--ink);
+}
+.price-table thead th:last-child { text-align: right; }
+.price-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.price-table tbody td {
+  text-align: right;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table tbody tr:hover { background: rgba(242, 194, 48, 0.24); }
+.price-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+}
+.price-foot p {
+  max-width: 58ch;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.price-link {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 3px;
+}
+.price-link:hover { background: var(--yellow); }
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+}
+.stage {
+  background: var(--paper);
+  padding: 24px 22px 26px;
+  transition: background 0.15s ease;
+}
+.stage:hover { background: #EAE6DC; }
+.stage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.stage-no {
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 7px 4px;
+  letter-spacing: -0.03em;
+}
+.stage-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+.stage h3 { font-size: 18px; margin-bottom: 8px; }
+.stage p { font-size: 13.5px; line-height: 1.5; color: #4A473F; }
+
+.guarantee { background: var(--ink); color: var(--paper); padding: 84px 0; border-top: 8px solid var(--yellow); }
+.g-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.g-years { line-height: 0.8; }
+.g-years .num {
+  display: block;
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: clamp(92px, 12vw, 160px);
+  color: var(--yellow);
+  letter-spacing: -0.05em;
+}
+.g-years .word {
+  display: block;
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: clamp(28px, 3.6vw, 46px);
+  color: var(--paper);
+  letter-spacing: 0.02em;
+  margin-top: 10px;
+}
+.g-years .mono-label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A8A398;
+  margin-top: 16px;
+}
+.g-copy h2 { font-size: clamp(27px, 3.4vw, 42px); margin-bottom: 20px; }
+.g-copy p { max-width: 62ch; color: var(--soft); font-size: 15.5px; line-height: 1.6; margin-bottom: 14px; }
+.g-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.g-list li { display: flex; align-items: baseline; gap: 10px; }
+.g-list li::before { content: ""; width: 8px; height: 8px; background: var(--yellow); flex: none; }
+
+.contacts { background: var(--yellow); padding: 76px 0; border-top: 2px solid var(--ink); }
+.contacts .sec-no::before { background: var(--ink); }
+.contacts .sec-head { border-top-color: var(--ink); margin-bottom: 30px; }
+.contacts .sec-note { color: #3E3A2E; }
+.contacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: start;
+}
+.contacts h2 { font-size: clamp(44px, 7vw, 96px); line-height: 0.88; margin-bottom: 26px; }
+.contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--ink); border: 2px solid var(--ink); }
+.contact-item { background: var(--yellow); padding: 16px 18px; }
+.contact-item dt {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  color: #3E3A2E;
+}
+.contact-item dd { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500; }
+.contact-item dd a { text-decoration: none; border-bottom: 2px solid rgba(20, 22, 26, 0.4); }
+.contact-item dd a:hover { border-bottom-color: var(--ink); }
+.contact-item .big-tel { font-family: "Archivo Black", Arial, sans-serif; font-size: 21px; letter-spacing: -0.01em; }
+.contact-side {
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 26px;
+}
+.contact-side h3 { font-size: 21px; color: var(--yellow); margin-bottom: 12px; }
+.contact-side p { color: var(--soft); font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+.contact-side .btn { width: 100%; margin-bottom: 8px; }
+.contact-side .btn:last-child { margin-bottom: 0; }
+.contact-side .btn-ghost { color: var(--paper); border-color: var(--paper); }
+.contact-side .btn-ghost:hover { box-shadow: 4px 4px 0 var(--yellow); }
+.map-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  border-top: 2px solid #4A4A46;
+  padding-top: 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+}
+.map-link:hover { color: var(--yellow); }
+.contacts-hours {
+  margin-top: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.site-foot { background: var(--ink); color: var(--paper); padding: 30px 0 34px; border-top: 2px solid var(--yellow); }
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px 40px;
+  align-items: end;
+}
+.foot-brand {
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.foot-note { font-size: 12px; color: #A8A398; max-width: 56ch; line-height: 1.5; }
+.foot-note a { color: var(--soft); text-underline-offset: 3px; }
+.foot-meta {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #A8A398;
+  line-height: 1.8;
+}
+.foot-meta a { color: var(--soft); text-underline-offset: 3px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  z-index: 140;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+.mobile-bar { display: none; }
+
+@media (max-width: 1080px) {
+  .hero-grid { gap: 38px; }
+  .sec-head { grid-template-columns: 160px minmax(0, 1fr) 240px; gap: 20px; }
+  .calc-grid { gap: 28px; }
+  .g-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 38px; }
+  .contacts-grid { gap: 30px; }
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 44px 0 58px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+  .hero-media { max-width: 600px; }
+  .services { grid-template-columns: 1fr; }
+  .sec-head { grid-template-columns: 1fr; gap: 12px; }
+  .sec-note { text-align: left; max-width: 60ch; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .result { max-width: 560px; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-grid { grid-template-columns: 1fr; gap: 34px; }
+  .g-years .num { font-size: 110px; }
+  .contacts-grid { grid-template-columns: 1fr; gap: 32px; }
+  .contacts h2 { font-size: clamp(46px, 10vw, 84px); }
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .top-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    min-height: 0;
+    padding: 10px 0;
+  }
+  .logo { grid-column: 1; grid-row: 1; }
+  .top-act { display: contents; }
+  .btn-sm { grid-column: 2; grid-row: 1; }
+  .nav {
+    grid-column: 1;
+    grid-row: 2;
+    margin-left: 0;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .top-tel { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; font-size: 10px; }
+  .nav a { font-size: 9.5px; padding: 4px 0; }
+  section[id] { scroll-margin-top: 108px; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 16px; padding-bottom: 0; }
+  .wrap { width: calc(100% - 32px); }
+  .sec { padding: 56px 0; }
+  .calc-sec, .guarantee, .contacts { padding: 56px 0; }
+  .hero { padding: 34px 0 54px; }
+  .hero h1 { font-size: clamp(28px, 8vw, 42px); }
+  .lead { font-size: 16px; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact { padding: 9px 7px 9px 0; }
+  .fact + .fact { border-left: 2px solid var(--ink); border-top: 0; padding-left: 9px; }
+  .fact-val { font-size: clamp(17px, 3.4vw, 21px); margin-bottom: 3px; gap: 5px; }
+  .fact-lab { font-size: 8px; letter-spacing: 0.04em; line-height: 1.3; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .hero-media { padding: 0 10px 10px 0; }
+  .hero-media::before { inset: 10px 0 0 10px; }
+  .hero-media-note { display: none; }
+  .stage { padding: 20px 16px 22px; }
+  .price-table thead { display: none; }
+  .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; width: 100%; }
+  .price-table tbody tr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+  }
+  .price-table tbody tr:last-child { border-bottom: 0; }
+  .price-table tbody th { padding: 0; border: 0; font-size: 14px; }
+  .price-table tbody td { padding: 0; border: 0; font-size: 12px; text-align: right; }
+  .price-foot { flex-direction: column; gap: 12px; }
+  .contact-list { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot-meta { text-align: left; }
+  .mobile-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    background: var(--ink);
+    border-top: 2px solid var(--yellow);
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+  .mobile-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border: 2px solid var(--paper);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .mobile-bar .m-call { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .toast { bottom: 82px; }
+  .site-foot { padding-bottom: 100px; }
+}
+
+@media (max-width: 640px) {
+  .stages { grid-template-columns: 1fr; }
+  .stage-no { font-size: 30px; }
+  .contacts h2 { font-size: 52px; }
+  .contact-item dd { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .logo-word { font-size: 15px; }
+  .logo-mark { width: 30px; height: 30px; }
+  .nav { gap: 11px; }
+  .nav a { font-size: 9px; }
+  .top-tel { font-size: 9.5px; }
+  .btn-sm { font-size: 9px; padding: 0 10px; min-height: 36px; }
+  .opts { grid-template-columns: 1fr; }
+  .result { padding: 32px 20px 22px; }
+  .card { padding: 20px; }
+  .contact-side { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-copy > * { animation: rise 0.5s ease both; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
+  .hero-media { animation: rise 0.6s 0.18s ease both; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">СВ</span>
+      <span class="logo-word">Строим Всё 25</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#price">Прайс</a>
+      <a href="#stages">Этапы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="top-act">
+      <a class="top-tel mono" href="tel:+79140766880">+7 914 076-68-80</a>
+      <a class="btn btn-y btn-sm" href="#calc">Рассчитать смету</a>
+    </div>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker mono"><span class="dot" aria-hidden="true"></span> Владивосток, Пограничная 12а</div>
+      <h1>Строительство и ремонт под ключ. <span class="mark">Владивосток</span></h1>
+      <p class="lead">Дома и квартиры. Свои бригады, прораб на объекте и график работ. Смета до первого дня, приёмка по пунктам.</p>
+      <div class="facts">
+        <div class="fact">
+          <div class="fact-val"><span class="dot" aria-hidden="true"></span> 5,0</div>
+          <div class="fact-lab">рейтинг 2ГИС</div>
+        </div>
+        <div class="fact">
+          <div class="fact-val">5 отзывов</div>
+          <div class="fact-lab">в 2ГИС</div>
+        </div>
+        <div class="fact">
+          <div class="fact-val">2 года</div>
+          <div class="fact-lab">гарантия по договору</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-y" href="https://wa.me/79140766880" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-ink" href="https://t.me/stroimvse25" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.1c-.24 1.08-.88 1.35-1.78.84l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-4.98 9.06-8.18c.39-.35-.09-.54-.61-.19L6.25 13.1l-4.79-1.5c-1.04-.32-1.06-1.04.22-1.54L20.7 2.94c.87-.32 1.63.2 1.24 1.36z"/></svg>
+          Telegram
+        </a>
+        <a class="btn btn-ghost" href="tel:+79140766880">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Позвонить
+        </a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <div class="frame">
+        <img src="assets/hero.jpg" alt="Гостиная после ремонта: диван, ТВ-зона и выход на балкон" width="1800" height="1080" loading="eager" decoding="async" onerror="this.classList.add('is-missing')">
+      </div>
+      <figcaption class="tape">объект: квартира, вторичка</figcaption>
+      <span class="hero-media-note">пример готовой квартиры</span>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01 / Услуги</div>
+      <h2>Что строим и ремонтируем</h2>
+      <p class="sec-note">Четыре направления, один договор и один прораб на объекте.</p>
+    </div>
+    <div class="services">
+      <article class="card">
+        <div class="card-top"><span>01 / квартиры</span><span>под ключ</span></div>
+        <h3>Ремонт квартир</h3>
+        <p>От демонтажа до чистовой отделки. Работаем в новостройках и вторичке, перепланировку согласуем.</p>
+        <ul>
+          <li>Демонтаж и вывоз мусора</li>
+          <li>Стяжка, штукатурка, электрика</li>
+          <li>Плитка, покраска, полы</li>
+        </ul>
+        <div class="card-price"><span>ориентир</span><b>от 7 800 ₽/м²</b></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span>02 / дома</span><span>отделка</span></div>
+        <h3>Отделка домов</h3>
+        <p>Черновые и чистовые работы в частных домах. Стены, полы, лестницы, террасы.</p>
+        <ul>
+          <li>Штукатурка и стяжка</li>
+          <li>Обшивка и покраска</li>
+          <li>Полы, двери, плинтусы</li>
+        </ul>
+        <div class="card-price"><span>ориентир</span><b>от 7 800 ₽/м²</b></div>
+      </article>
+      <article class="card card-dark">
+        <div class="card-top"><span>03 / стройка</span><span>под ключ</span></div>
+        <h3>Строительство</h3>
+        <p>Дома под ключ: фундамент, коробка, кровля, фасад и инженерные сети.</p>
+        <ul>
+          <li>Фундамент и коробка</li>
+          <li>Кровля и фасад</li>
+          <li>Сети и отделка</li>
+        </ul>
+        <div class="card-price"><span>ориентир</span><b>от 55 000 ₽/м²</b></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span>04 / сети</span><span>по проекту</span></div>
+        <h3>Инженерные сети</h3>
+        <p>Электрика и сантехника по проекту. Скрытые работы фиксируем актами и фото.</p>
+        <ul>
+          <li>Щиты и разводка</li>
+          <li>Вода и канализация</li>
+          <li>Розетки, свет, радиаторы</li>
+        </ul>
+        <div class="card-price"><span>ориентир</span><b>от 850 ₽/точка</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02 / Смета</div>
+      <h2>Калькулятор ремонта</h2>
+      <p class="sec-note">Ставки за работы. Материалы считаем отдельно после замера.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-form">
+        <div class="field">
+          <div class="field-top">
+            <label for="area-num">Площадь, м²</label>
+            <span class="hint mono">20-200</span>
+          </div>
+          <div class="area-box">
+            <input id="area-num" type="number" min="20" max="200" step="1" value="60" inputmode="numeric" autocomplete="off">
+            <span class="unit mono">м²</span>
+          </div>
+          <label class="sr-only" for="area-range">Площадь, м², ползунок</label>
+          <input class="range" id="area-range" type="range" min="20" max="200" step="1" value="60">
+          <div class="range-scale mono" aria-hidden="true"><span>20</span><span>60</span><span>110</span><span>200</span></div>
+        </div>
+        <fieldset class="field">
+          <legend>Тип помещения</legend>
+          <div class="opts" style="margin-top:10px">
+            <label class="opt"><input type="radio" name="type" value="new" checked><span>Новостройка</span></label>
+            <label class="opt"><input type="radio" name="type" value="old"><span>Вторичка</span></label>
+            <label class="opt"><input type="radio" name="type" value="bath"><span>Санузел</span></label>
+            <label class="opt"><input type="radio" name="type" value="house"><span>Дом</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Уровень отделки</legend>
+          <div class="opts" style="margin-top:10px">
+            <label class="opt"><input type="radio" name="level" value="rough" checked><span>Черновая</span></label>
+            <label class="opt"><input type="radio" name="level" value="kosm"><span>Косметический</span></label>
+            <label class="opt"><input type="radio" name="level" value="kap"><span>Капитальный</span></label>
+            <label class="opt"><input type="radio" name="level" value="design"><span>Дизайнерский под ключ</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="result" aria-live="polite">
+        <span class="tape">итог</span>
+        <div class="res-label mono">Ориентир по смете</div>
+        <p class="res-sum" id="res-sum">от 212 000 до 244 000 ₽</p>
+        <p class="res-days" id="res-days">≈ 33 рабочих дня</p>
+        <p class="res-note">Работы без материалов. Точная сумма после замера и осмотра.</p>
+        <div class="res-actions">
+          <a class="btn btn-ink" id="wa-link" href="https://wa.me/79140766880" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+            Отправить расчёт в WhatsApp
+          </a>
+          <a class="btn btn-outline-ink" id="tg-link" href="https://t.me/stroimvse25" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.1c-.24 1.08-.88 1.35-1.78.84l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-4.98 9.06-8.18c.39-.35-.09-.54-.61-.19L6.25 13.1l-4.79-1.5c-1.04-.32-1.06-1.04.22-1.54L20.7 2.94c.87-.32 1.63.2 1.24 1.36z"/></svg>
+            Отправить расчёт в Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03 / Прайс</div>
+      <h2>Прозрачный прайс-лист</h2>
+      <p class="sec-note">Цены за работу без материалов. Точный расчёт после замера.</p>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr><th scope="col">Работа</th><th scope="col">Цена от</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Демонтаж</th><td>от 420 ₽/м²</td></tr>
+        <tr><th scope="row">Стяжка пола</th><td>от 690 ₽/м²</td></tr>
+        <tr><th scope="row">Штукатурка стен</th><td>от 650 ₽/м²</td></tr>
+        <tr><th scope="row">Электрика</th><td>от 850 ₽/точка</td></tr>
+        <tr><th scope="row">Сантехника</th><td>от 3 200 ₽/точка</td></tr>
+        <tr><th scope="row">Плитка</th><td>от 1 300 ₽/м²</td></tr>
+        <tr><th scope="row">Покраска</th><td>от 420 ₽/м²</td></tr>
+        <tr><th scope="row">Ламинат</th><td>от 480 ₽/м²</td></tr>
+        <tr><th scope="row">Дом под ключ</th><td>от 55 000 ₽/м²</td></tr>
+      </tbody>
+    </table>
+    <div class="price-foot">
+      <p>В смете отдельно указаны работы, материалы и вывоз мусора. Ставка не меняется после подписания договора.</p>
+      <a class="price-link" href="#calc">Рассчитать свой объём</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04 / Этапы</div>
+      <h2>Этапы работы</h2>
+      <p class="sec-note">Шесть шагов от заявки до акта. Сроки зависят от площади и состояния помещения.</p>
+    </div>
+    <div class="stages">
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">01</span><span class="stage-time">1 день</span></div>
+        <h3>Заявка</h3>
+        <p>Звонок или сообщение. Уточняем адрес, площадь и задачу по объекту.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">02</span><span class="stage-time">1-2 дня</span></div>
+        <h3>Выезд и замер</h3>
+        <p>Прораб измеряет помещения, проверяет стояки, электрику и стены.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">03</span><span class="stage-time">2-3 дня</span></div>
+        <h3>Смета и договор</h3>
+        <p>Смета по работам, график и договор. Фиксируем цену и сроки.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">04</span><span class="stage-time">20-45 дней</span></div>
+        <h3>Черновые работы</h3>
+        <p>Демонтаж, стяжка, штукатурка, электрика и сантехника.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">05</span><span class="stage-time">15-30 дней</span></div>
+        <h3>Чистовые работы</h3>
+        <p>Плитка, покраска, ламинат, двери, плинтусы и монтаж.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><span class="stage-no">06</span><span class="stage-time">1 день</span></div>
+        <h3>Сдача и гарантия</h3>
+        <p>Приёмка по пунктам, акт и гарантия 2 года по договору.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="wrap">
+    <div class="g-grid">
+      <div class="g-years" aria-hidden="true">
+        <span class="num">2</span>
+        <span class="word">года</span>
+        <span class="mono-label">по договору</span>
+      </div>
+      <div class="g-copy">
+        <h2>Гарантия по договору 2 года</h2>
+        <p>Покрываем работы из сметы: стяжку, штукатурку, электрику, сантехнику, плитку и чистовую отделку.</p>
+        <p>Если дефект появился по нашей вине, устраняем за свой счёт. Сроки и условия записаны в договоре.</p>
+        <ul class="g-list">
+          <li>акты и фото скрытых работ</li>
+          <li>устранение дефектов по гарантии</li>
+          <li>приёмка по пунктам сметы</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05 / Контакты</div>
+      <h2>Контакты</h2>
+      <p class="sec-note">Приезжайте на Пограничную 12а или вызовите прораба на замер.</p>
+    </div>
+    <div class="contacts-grid">
+      <div>
+        <dl class="contact-list">
+          <div class="contact-item">
+            <dt>Адрес</dt>
+            <dd>Владивосток,<br>ул. Пограничная, 12а</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Телефон</dt>
+            <dd><a class="big-tel" href="tel:+79140766880">+7 914 076-68-80</a></dd>
+          </div>
+          <div class="contact-item">
+            <dt>Часы</dt>
+            <dd>пн-сб 9:00-20:00</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Мессенджеры</dt>
+            <dd><a href="https://wa.me/79140766880" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://t.me/stroimvse25" target="_blank" rel="noopener">Telegram</a></dd>
+          </div>
+        </dl>
+        <p class="contacts-hours mono">Заявки в мессенджерах</p>
+      </div>
+      <div class="contact-side">
+        <h3>Замер и смета</h3>
+        <p>Прораб приедет на объект, проверит стены, стояки и электрику. Смету и график получите после замера.</p>
+        <a class="btn btn-y" href="tel:+79140766880">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Позвонить
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/79140766880" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="https://t.me/stroimvse25" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="map-link" href="https://2gis.ru/vladivostok/firm/70000001099221316" target="_blank" rel="noopener">
+          <span>Карточка в 2ГИС</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">Строим Всё 25</div>
+      <p class="foot-note">Демо-сайт. Данные 2ГИС на 29.11.2026. <a href="https://2gis.ru/vladivostok/firm/70000001099221316" target="_blank" rel="noopener">Карточка компании в 2ГИС</a> · <a href="../credits.html">фото и лицензии</a>.</p>
+    </div>
+    <div class="foot-meta">
+      <div>Владивосток, ул. Пограничная, 12а</div>
+      <div><a href="tel:+79140766880">+7 914 076-68-80</a></div>
+      <div>2026</div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Быстрые действия">
+  <a class="m-call" href="tel:+79140766880">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Позвонить
+  </a>
+  <a href="https://wa.me/79140766880" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<div class="toast mono" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BASE = { rough: 3800, kosm: 7800, kap: 13800, design: 22000 };
+  var DAYS = { rough: 0.55, kosm: 0.90, kap: 1.25, design: 1.70 };
+  var TYPES = {
+    new: { label: "новостройка", mult: 1.00, days: 1.00 },
+    old: { label: "вторичка", mult: 1.10, days: 1.15 },
+    bath: { label: "санузел", mult: 1.35, days: 0.55 },
+    house: { label: "дом", mult: 1.15, days: 1.20 }
+  };
+  var LEVEL_MSG = {
+    rough: "черновая отделка",
+    kosm: "косметический ремонт",
+    kap: "капитальный ремонт",
+    design: "дизайнерский ремонт под ключ"
+  };
+
+  var range = document.getElementById("area-range");
+  var num = document.getElementById("area-num");
+  var sumEl = document.getElementById("res-sum");
+  var daysEl = document.getElementById("res-days");
+  var wa = document.getElementById("wa-link");
+  var tg = document.getElementById("tg-link");
+  var toast = document.getElementById("toast");
+  if (range === null || num === null || sumEl === null || daysEl === null || wa === null || tg === null) return;
+
+  var toastTimer = 0;
+
+  function money(n) {
+    var s = String(n);
+    var out = "";
+    var count = 0;
+    var i;
+    for (i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      count += 1;
+      if (count % 3 === 0 && i > 0) out = " " + out;
+    }
+    return out;
+  }
+
+  function checkedValue(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    if (el === null) return "";
+    return el.value;
+  }
+
+  function pluralWork(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 === 11) return "рабочих дней";
+    if (mod10 === 1) return "рабочий день";
+    if (mod10 >= 2 && mod10 <= 4 && mod100 >= 12 && mod100 <= 14) return "рабочих дней";
+    if (mod10 >= 2 && mod10 <= 4) return "рабочих дня";
+    return "рабочих дней";
+  }
+
+  function pluralApprox(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return "рабочего дня";
+    return "рабочих дней";
+  }
+
+  function current() {
+    var area = parseInt(num.value, 10);
+    if (Number.isNaN(area)) area = parseInt(range.value, 10);
+    var typeKey = checkedValue("type");
+    var levelKey = checkedValue("level");
+    if (TYPES[typeKey] === undefined || BASE[levelKey] === undefined) return null;
+    var type = TYPES[typeKey];
+    var raw = area * BASE[levelKey] * type.mult;
+    var low = Math.round(raw * 0.93 / 1000) * 1000;
+    var high = Math.round(raw * 1.07 / 1000) * 1000;
+    var days = Math.max(10, Math.round(area * DAYS[levelKey] * type.days));
+    return { area: area, typeKey: typeKey, levelKey: levelKey, low: low, high: high, days: days };
+  }
+
+  function message(d) {
+    return "Здравствуйте, Строим Всё 25. Считал смету на сайте: " +
+      d.area + " м², " + TYPES[d.typeKey].label + ", " + LEVEL_MSG[d.levelKey] + ". " +
+      "Ориентир " + money(d.low) + "-" + money(d.high) + " ₽, около " + d.days + " " + pluralApprox(d.days) + ". " +
+      "Адрес: Владивосток, ул. Пограничная, 12а. Что нужно уточнить по замеру?";
+  }
+
+  function render() {
+    var d = current();
+    if (d === null) return;
+    sumEl.textContent = "от " + money(d.low) + " до " + money(d.high) + " ₽";
+    daysEl.textContent = "≈ " + d.days + " " + pluralWork(d.days);
+    wa.href = "https://wa.me/79140766880?text=" + encodeURIComponent(message(d));
+  }
+
+  function commitArea() {
+    var v = parseInt(num.value, 10);
+    if (Number.isNaN(v)) v = parseInt(range.value, 10);
+    if (v < 20) v = 20;
+    if (v > 200) v = 200;
+    num.value = String(v);
+    range.value = String(v);
+    render();
+  }
+
+  range.addEventListener("input", function () {
+    num.value = range.value;
+    render();
+  });
+
+  num.addEventListener("input", function () {
+    var v = parseInt(num.value, 10);
+    if (Number.isNaN(v)) return;
+    if (v < 20 || v > 200) return;
+    range.value = String(v);
+    render();
+  });
+
+  num.addEventListener("change", commitArea);
+  num.addEventListener("blur", commitArea);
+
+  var calc = document.getElementById("calc");
+  calc.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && t.type === "radio") render();
+  });
+
+  function fallbackCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "-1000px";
+    field.style.left = "0";
+    document.body.appendChild(field);
+    field.select();
+    try { document.execCommand("copy"); } catch (err) { }
+    document.body.removeChild(field);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      return;
+    }
+    fallbackCopy(text);
+  }
+
+  function showToast() {
+    toast.textContent = "Текст расчёта скопирован";
+    toast.classList.add("is-on");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-on");
+      toast.textContent = "";
+    }, 3200);
+  }
+
+  tg.addEventListener("click", function () {
+    var d = current();
+    if (d === null) return;
+    copyText(message(d));
+    showToast();
+  });
+
+  range.value = "60";
+  num.value = "60";
+  render();
+})();
+</script>
+</body>
+</html>

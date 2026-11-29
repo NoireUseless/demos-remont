@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191C'/%3E%3Cpath d='M16 48V16h16l16 16-16 16H16Z' fill='none' stroke='%23F3F0E8' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код ремонта: смета и график до начала работ, Владивосток</title>
+<meta name="description" content="Ремонтно-строительная компания во Владивостоке. Смета, график и фотоотчёты в одном документе. Выселковая 12Б, +7 914 340-46-66.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Onest:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A1A1F;
+  --panel: #0F252C;
+  --mint: #6FD3C0;
+  --text: #E6F0EE;
+  --muted: #8FA8A5;
+  --amber: #E8B45A;
+  --line: #1C3A42;
+  --line2: #2A4A52;
+  --r: 6px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(111, 211, 192, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--text);
+  font-family: "Onest", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input { font: inherit; }
+h1, h2, h3 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; }
+.mono { font-family: "JetBrains Mono", Consolas, monospace; }
+.wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  background: var(--mint);
+  color: #062024;
+  border-radius: var(--r);
+  padding: 10px 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+section[id] { scroll-margin-top: 84px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn svg { flex: none; }
+.btn:hover { border-color: var(--mint); color: var(--mint); }
+.btn-mint { background: var(--mint); border-color: var(--mint); color: #062024; }
+.btn-mint:hover { background: #8ADFD1; color: #062024; border-color: #8ADFD1; }
+.btn-soft { background: rgba(111, 211, 192, 0.08); border-color: rgba(111, 211, 192, 0.3); color: var(--mint); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 10px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(10, 26, 31, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 66px;
+  padding: 9px 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--mint);
+  border-radius: var(--r);
+  color: var(--mint);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+.logo-word {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.logo-word span { color: var(--mint); }
+.nav { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+.nav a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color 0.15s ease;
+}
+.nav a:hover { color: var(--mint); }
+.top-act { display: flex; align-items: center; gap: 14px; }
+.top-tel {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top-tel:hover { color: var(--mint); }
+
+.hero { padding: 60px 0 72px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 54px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--mint); flex: none; }
+.hero h1 {
+  font-size: clamp(32px, 4.4vw, 55px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+}
+.hero h1 em { font-style: normal; color: var(--mint); }
+.lead {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #C6D6D3;
+  margin-bottom: 8px;
+}
+.spec {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 26px 0;
+}
+.spec-item { padding: 11px 18px 11px 0; }
+.spec-item + .spec-item { border-left: 1px solid var(--line); padding-left: 18px; }
+.spec-item span {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.spec-item b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+.amber-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); display: inline-block; flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.hero-visual { position: relative; padding: 0 0 18px 18px; }
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 18px 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background-image: radial-gradient(rgba(111, 211, 192, 0.3) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.shot {
+  position: relative;
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: #123039;
+  background-image: radial-gradient(rgba(111, 211, 192, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+.shot img.is-missing { display: none; }
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 26, 31, 0.02) 40%, rgba(10, 26, 31, 0.72) 100%);
+}
+.shot-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(10, 26, 31, 0.82);
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.doc {
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  z-index: 3;
+  width: min(330px, calc(100% - 24px));
+  background: rgba(10, 26, 31, 0.97);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  padding: 13px 15px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+}
+.doc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.doc-head span:last-child { color: var(--muted); font-size: 8px; }
+.doc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  border-bottom: 1px dashed rgba(42, 74, 82, 0.7);
+}
+.doc-row:last-of-type { border-bottom: 0; }
+.doc-row span { color: var(--muted); }
+.doc-row b { color: #C6D6D3; font-weight: 500; text-align: right; }
+.doc-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.section { padding: 72px 0; }
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-bottom: 28px;
+}
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+.sec-label::before { content: ""; width: 7px; height: 7px; background: var(--mint); border-radius: 1px; flex: none; }
+.sec-head h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.03em; }
+.sec-note { max-width: 340px; color: var(--muted); font-size: 13px; line-height: 1.55; text-align: right; padding-bottom: 4px; }
+
+.services { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.svc {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  min-height: 232px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(15, 37, 44, 0.96), rgba(12, 32, 38, 0.96));
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.svc:nth-child(1) { grid-column: span 7; }
+.svc:nth-child(2) { grid-column: span 5; }
+.svc:nth-child(3) { grid-column: span 5; }
+.svc:nth-child(4) { grid-column: span 7; }
+.svc:hover { border-color: rgba(111, 211, 192, 0.55); }
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.svc-top b { color: var(--mint); font-weight: 500; white-space: nowrap; }
+.svc h3 { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 9px; }
+.svc p { color: #B7CBC8; font-size: 13.5px; line-height: 1.55; margin-bottom: 16px; }
+.svc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; }
+.svc li {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+.calc-shell {
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--panel);
+}
+.calc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #0C2026;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.status { display: inline-flex; align-items: center; gap: 7px; color: var(--mint); }
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px rgba(111, 211, 192, 0.13);
+  flex: none;
+}
+.calc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+.calc-form { padding: 26px 24px; border-right: 1px solid var(--line); min-width: 0; }
+.calc-out { padding: 26px 24px; background: #0B1C22; min-width: 0; }
+.ctrl { margin-bottom: 24px; min-width: 0; }
+.ctrl:last-child { margin-bottom: 0; }
+fieldset.ctrl { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
+.ctrl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.ctrl label, .ctrl legend {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0;
+}
+.ctrl .val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.area-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--line2);
+  padding-bottom: 4px;
+  margin-bottom: 15px;
+}
+.area-line input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 30px;
+  line-height: 1.15;
+  padding: 0;
+  appearance: textfield;
+}
+.area-line input::-webkit-outer-spin-button,
+.area-line input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.area-line .unit { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #1C3A42;
+  cursor: pointer;
+  margin: 0;
+  display: block;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid #0B1C22;
+  box-shadow: 0 0 0 1px var(--mint);
+  cursor: grab;
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid #0B1C22;
+  box-shadow: 0 0 0 1px var(--mint);
+  cursor: grab;
+}
+.slider:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  color: var(--muted);
+}
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.seg label { position: relative; display: block; }
+.seg input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.seg span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  background: #0C2026;
+  color: #C6D6D3;
+  font-size: 12.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.seg span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid #3C5C64;
+  border-radius: 2px;
+  flex: none;
+}
+.seg span:hover { border-color: #3C5C64; }
+.seg input:checked + span { border-color: var(--mint); background: rgba(111, 211, 192, 0.09); color: var(--text); }
+.seg input:checked + span::before { background: var(--mint); border-color: var(--mint); }
+.seg input:focus-visible + span { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+.out-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.out-head span:last-child { color: var(--mint); }
+.out-sum {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(20px, 2.3vw, 26px);
+  line-height: 1.36;
+  letter-spacing: -0.03em;
+  color: var(--mint);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.out-days {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--text);
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.out-meta { display: grid; gap: 6px; margin-bottom: 18px; }
+.out-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.out-row b { color: #C6D6D3; font-weight: 500; white-space: nowrap; }
+.out-actions { display: grid; gap: 7px; }
+.out-actions .btn { width: 100%; min-height: 44px; padding: 7px 10px; font-size: 10px; line-height: 1.35; text-align: center; }
+.out-note { margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; line-height: 1.5; color: var(--muted); }
+
+.ledger { border-top: 1px solid var(--line2); }
+.pline {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.pnum {
+  width: 22px;
+  flex: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+.pname { font-size: 15px; color: var(--text); transition: color 0.12s ease; }
+.pdots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1px dotted #2E4E56;
+  transform: translateY(-4px);
+}
+.pval {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--mint);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pline:hover .pname { color: var(--mint); }
+.price-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.price-note p { max-width: 62ch; }
+.price-note a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(111, 211, 192, 0.4);
+  white-space: nowrap;
+}
+.price-note a:hover { border-bottom-color: var(--mint); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+}
+.step { padding: 18px 14px 22px; border-right: 1px solid var(--line); min-width: 0; }
+.step:last-child { border-right: 0; }
+.step-no {
+  display: block;
+  margin-bottom: 22px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--mint);
+  letter-spacing: 0.04em;
+}
+.step h3 { font-size: 16px; line-height: 1.16; letter-spacing: -0.01em; margin-bottom: 8px; }
+.step p { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-bottom: 13px; }
+.step-time {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  color: #C6D6D3;
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+.guarantee { padding: 0 0 72px; }
+.g-panel {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--panel);
+}
+.g-left { padding: 28px; background: #0C2026; border-right: 1px solid var(--line); }
+.g-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.g-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--mint);
+}
+.g-word {
+  display: block;
+  margin-top: 8px;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.g-sub {
+  margin-top: 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.g-right { padding: 28px 32px; }
+.g-right h2 { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+.g-right p { color: #B7CBC8; font-size: 14px; line-height: 1.6; margin-bottom: 10px; max-width: 62ch; }
+.g-checks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.g-checks li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #C6D6D3;
+}
+.g-checks li::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--mint); flex: none; }
+
+.contacts { padding: 0 0 72px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 14px; }
+.cblock {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: rgba(15, 37, 44, 0.88);
+  padding: 24px;
+  min-width: 0;
+}
+.cblock h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.addr {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+.phone-list { display: grid; gap: 7px; margin-bottom: 16px; }
+.phone-list a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 17px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+}
+.phone-list a:hover { color: var(--mint); border-bottom-color: var(--mint); }
+.hours {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.c-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.addr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  overflow: hidden;
+  background: #0C2026;
+}
+.addr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(111, 211, 192, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+.addr-card > * { position: relative; }
+.addr-card .plate-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.addr-big {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(58px, 7vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: var(--mint);
+  margin: 22px 0 4px;
+}
+.addr-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.addr-card .btn { align-self: flex-start; }
+
+.site-foot { border-top: 1px solid var(--line); padding: 28px 0 34px; }
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  align-items: end;
+}
+.foot-brand {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 7px;
+}
+.foot-note { font-size: 12px; line-height: 1.55; color: var(--muted); max-width: 58ch; }
+.foot-note a { color: #C6D6D3; text-underline-offset: 3px; }
+.foot-meta {
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.foot-meta a { color: #C6D6D3; text-underline-offset: 3px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 14px);
+  z-index: 140;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--mint);
+  border-radius: var(--r);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  padding: 10px 15px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+.mobile-bar { display: none; }
+
+@media (max-width: 1060px) {
+  .hero-grid { gap: 36px; }
+  .calc-body { grid-template-columns: minmax(0, 1fr); }
+  .calc-form { border-right: 0; border-bottom: 1px solid var(--line); }
+  .g-panel { grid-template-columns: 250px minmax(0, 1fr); }
+  .contact-grid { gap: 12px; }
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 46px 0 58px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+  .hero-visual { max-width: 540px; }
+  .services .svc,
+  .services .svc:nth-child(1),
+  .services .svc:nth-child(2),
+  .services .svc:nth-child(3),
+  .services .svc:nth-child(4) { grid-column: span 12; min-height: 0; }
+  .sec-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .sec-note { text-align: left; max-width: 62ch; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step:nth-child(3) { border-right: 0; }
+  .step:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .g-panel { grid-template-columns: 1fr; }
+  .g-left { border-right: 0; border-bottom: 1px solid var(--line); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .addr-card { min-height: 260px; }
+}
+
+@media (max-width: 860px) {
+  .top-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 12px;
+    min-height: 0;
+    padding: 9px 0;
+  }
+  .logo { grid-column: 1; grid-row: 1; }
+  .top-act { display: contents; }
+  .btn-sm { grid-column: 2; grid-row: 1; }
+  .nav { grid-column: 1; grid-row: 2; margin-left: 0; gap: 14px; flex-wrap: wrap; }
+  .nav a { font-size: 9.5px; padding: 3px 0; }
+  .top-tel { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; font-size: 9.5px; }
+  section[id] { scroll-margin-top: 92px; }
+}
+
+@media (max-width: 720px) {
+  body { padding-bottom: 0; }
+  .wrap { width: calc(100% - 32px); }
+  .section { padding: 52px 0; }
+  .guarantee, .contacts { padding-bottom: 52px; }
+  .hero { padding: 34px 0 50px; }
+  .hero h1 { font-size: clamp(30px, 8.6vw, 42px); }
+  .lead { font-size: 15.5px; }
+  .spec-item { padding: 9px 14px 9px 0; }
+  .spec-item + .spec-item { padding-left: 14px; }
+  .spec-item b { font-size: 11px; }
+  .hero-actions .btn { flex: 1 1 calc(50% - 8px); }
+  .hero-actions .btn-mint { flex-basis: 100%; }
+  .hero-visual { padding: 0 0 14px 10px; }
+  .hero-visual::before { inset: 10px 10px 0 0; }
+  .shot { aspect-ratio: 4 / 3; }
+  .doc { width: calc(100% - 22px); left: -4px; bottom: 0; }
+  .calc-bar { font-size: 8.5px; }
+  .calc-form, .calc-out { padding: 20px 18px; }
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 14px; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; }
+  .step:last-child { border-bottom: 0; }
+  .step:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .step-no { grid-row: span 3; margin: 0; padding-top: 2px; }
+  .step h3 { grid-column: 2; }
+  .step p { grid-column: 2; margin-bottom: 10px; }
+  .step-time { grid-column: 2; justify-self: start; }
+  .g-left, .g-right { padding: 20px; }
+  .price-note { flex-direction: column; gap: 10px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot-meta { text-align: left; }
+  .mobile-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    background: rgba(10, 26, 31, 0.98);
+    border-top: 1px solid var(--line2);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    border: 1px solid var(--line2);
+    border-radius: var(--r);
+    color: var(--text);
+    text-decoration: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+  }
+  .mobile-bar .m-call { background: var(--mint); border-color: var(--mint); color: #062024; font-weight: 600; }
+  .toast { bottom: 76px; }
+  .site-foot { padding-bottom: 96px; }
+}
+
+@media (max-width: 600px) {
+  .doc { position: relative; left: 0; bottom: auto; width: 100%; margin-top: 10px; }
+  .hero-visual { padding: 0 0 0 10px; }
+  .hero-visual::before { inset: 10px 10px 0 0; }
+  .spec { display: grid; grid-template-columns: 1fr 1fr; }
+  .spec-item, .spec-item + .spec-item { border-left: 0; padding: 9px 0; }
+  .spec-item:nth-child(2n) { padding-left: 12px; border-left: 1px solid var(--line); }
+  .spec-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .seg { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .logo-word { font-size: 15px; }
+  .logo-mark { width: 27px; height: 27px; font-size: 10px; }
+  .nav { gap: 11px; }
+  .nav a { font-size: 9px; }
+  .top-tel { font-size: 9px; }
+  .btn-sm { font-size: 9px; padding: 0 9px; min-height: 34px; }
+  .hero h1 { font-size: 30px; }
+  .hero-actions .btn { flex-basis: 100%; }
+  .pnum { width: 16px; }
+  .pline { gap: 8px; }
+  .pname { font-size: 14px; }
+  .pval { font-size: 11.5px; }
+  .addr { font-size: 21px; }
+  .phone-list a { font-size: 15.5px; }
+  .cblock { padding: 20px; }
+  .g-right { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-copy > * { animation: enter 0.55s ease both; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.05s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.1s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.15s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.2s; }
+  .hero-visual { animation: enter 0.65s 0.12s ease both; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">К/</span>
+      <span class="logo-word">Код <span>ремонта</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#price">Прайс</a>
+      <a href="#stages">Этапы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="top-act">
+      <a class="top-tel" href="tel:+79143404666">+7 914 340-46-66</a>
+      <a class="btn btn-mint btn-sm" href="#calc">Рассчитать смету</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Владивосток, Выселковая 12Б</div>
+      <h1>Ремонт и строительство во Владивостоке. <em>Смета, которую видно до начала работ.</em></h1>
+      <p class="lead">Квартиры и офисы. В смете работа, материал, срок и этап приёмки. График и фотоотчёты в одном документе, гарантия по договору 2 года.</p>
+      <div class="spec">
+        <div class="spec-item"><span>рейтинг 2ГИС</span><b><i class="amber-dot" aria-hidden="true"></i>5,0</b></div>
+        <div class="spec-item"><span>отзывы</span><b>5</b></div>
+        <div class="spec-item"><span>договор</span><b>2 года</b></div>
+        <div class="spec-item"><span>отчётность</span><b>фотоотчёты</b></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-mint" href="https://wa.me/79143403666" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn" href="https://t.me/+79143404666" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.1c-.24 1.08-.88 1.35-1.78.84l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-4.98 9.06-8.18c.39-.35-.09-.54-.61-.19L6.25 13.1l-4.79-1.5c-1.04-.32-1.06-1.04.22-1.54L20.7 2.94c.87-.32 1.63.2 1.24 1.36z"/></svg>
+          Telegram
+        </a>
+        <a class="btn" href="tel:+79143404666">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Позвонить
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shot">
+        <span class="shot-tag">смета до начала</span>
+        <img src="assets/hero.jpg" alt="Обеденная зона после ремонта: деревянные панели, стол и бирюзовые стулья" width="1800" height="1080" loading="eager" decoding="async" onerror="this.classList.add('is-missing')">
+      </div>
+      <div class="doc" aria-label="Состав сметы">
+        <div class="doc-head"><span>Смета / 01</span><span>пример документа</span></div>
+        <div class="doc-row"><span>Работы</span><b>по разделам</b></div>
+        <div class="doc-row"><span>Материалы</span><b>с ценами</b></div>
+        <div class="doc-row"><span>График</span><b>по неделям</b></div>
+        <div class="doc-row"><span>Приёмка</span><b>по этапам</b></div>
+        <div class="doc-foot">подписывается до первого дня работ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Услуги</div>
+        <h2>Ремонт, инженерия и контроль сметы</h2>
+      </div>
+      <p class="sec-note">Один прораб на объект. Работы, материалы и сроки собраны в один документ.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <div class="svc-top"><span>01 / квартиры</span><b>от 8 600 ₽/м²</b></div>
+        <h3>Ремонт квартир</h3>
+        <p>Черновые и чистовые работы. Смета по разделам, фотоотчёты по неделям, приёмка по этапам.</p>
+        <ul><li>демонтаж</li><li>стяжка</li><li>электрика</li><li>плитка</li><li>покраска</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><span>02 / офисы</span><b>от 8 600 ₽/м²</b></div>
+        <h3>Ремонт офисов</h3>
+        <p>Помещение работает без остановки. Делим объект на зоны и ведём по графику.</p>
+        <ul><li>зонирование</li><li>вентиляция</li><li>свет</li><li>полы</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><span>03 / инженерия</span><b>от 920 ₽/точка</b></div>
+        <h3>Инженерные сети</h3>
+        <p>Электрика, сантехника и вентиляция. Схемы и акты скрытых работ кладём в папку объекта.</p>
+        <ul><li>щиты</li><li>разводка</li><li>вода</li><li>канализация</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><span>04 / контроль</span><b>от 5 000 ₽</b></div>
+        <h3>Смета и технадзор</h3>
+        <p>Проверяем объёмы в чужой смете, выезжаем на этапы и принимаем работы по чек-листу.</p>
+        <ul><li>аудит сметы</li><li>проверка объёмов</li><li>выезд на этап</li><li>приёмка</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Калькулятор</div>
+        <h2>Панель расчёта</h2>
+      </div>
+      <p class="sec-note">Ставки за работы. Материалы добавим после замера и дефектовки.</p>
+    </div>
+    <div class="calc-shell">
+      <div class="calc-bar">
+        <span>Конфигурация сметы / 01</span>
+        <span class="status">расчёт онлайн</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-form">
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="area-num">Площадь, м²</label>
+              <span class="val" id="area-view">60 м²</span>
+            </div>
+            <div class="area-line">
+              <input id="area-num" type="number" min="20" max="200" step="1" value="60" inputmode="numeric" autocomplete="off">
+              <span class="unit">м²</span>
+            </div>
+            <label class="sr-only" for="area-range">Площадь, м², ползунок</label>
+            <input class="slider" id="area-range" type="range" min="20" max="200" step="1" value="60">
+            <div class="slider-scale" aria-hidden="true"><span>20</span><span>65</span><span>110</span><span>155</span><span>200</span></div>
+          </div>
+          <fieldset class="ctrl">
+            <legend>Тип помещения</legend>
+            <div class="seg" style="margin-top:9px">
+              <label><input type="radio" name="type" value="new" checked><span>Новостройка</span></label>
+              <label><input type="radio" name="type" value="old"><span>Вторичка</span></label>
+              <label><input type="radio" name="type" value="bath"><span>Санузел</span></label>
+              <label><input type="radio" name="type" value="house"><span>Дом</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="ctrl">
+            <legend>Уровень отделки</legend>
+            <div class="seg" style="margin-top:9px">
+              <label><input type="radio" name="level" value="rough" checked><span>Черновая</span></label>
+              <label><input type="radio" name="level" value="kosm"><span>Косметический</span></label>
+              <label><input type="radio" name="level" value="kap"><span>Капитальный</span></label>
+              <label><input type="radio" name="level" value="design"><span>Дизайнерский под ключ</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="out-head"><span>Итог</span><span>без материалов</span></div>
+          <p class="out-sum" id="res-sum">от 240 000 до 276 000 ₽</p>
+          <p class="out-days" id="res-days">≈ 33 рабочих дня</p>
+          <div class="out-meta">
+            <div class="out-row"><span>Площадь</span><b id="meta-area">60 м²</b></div>
+            <div class="out-row"><span>Ставка</span><b id="meta-rate">4 300 ₽/м²</b></div>
+            <div class="out-row"><span>Коэффициент</span><b id="meta-mult">×1.00</b></div>
+          </div>
+          <div class="out-actions">
+            <a class="btn btn-mint" id="wa-link" href="https://wa.me/79143403666" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+              Отправить расчёт в WhatsApp
+            </a>
+            <a class="btn" id="tg-link" href="https://t.me/+79143404666" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.1c-.24 1.08-.88 1.35-1.78.84l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-4.98 9.06-8.18c.39-.35-.09-.54-.61-.19L6.25 13.1l-4.79-1.5c-1.04-.32-1.06-1.04.22-1.54L20.7 2.94c.87-.32 1.63.2 1.24 1.36z"/></svg>
+              Отправить расчёт в Telegram
+            </a>
+          </div>
+          <p class="out-note">Telegram скопирует текст расчёта и откроет чат компании.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Прайс</div>
+        <h2>Прозрачный прайс-лист</h2>
+      </div>
+      <p class="sec-note">9 позиций. Цена за работу без материалов, ставка фиксируется в смете.</p>
+    </div>
+    <div class="ledger">
+      <div class="pline"><span class="pnum">01</span><span class="pname">Аудит сметы</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 5 000 ₽</span></div>
+      <div class="pline"><span class="pnum">02</span><span class="pname">Демонтаж</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 460 ₽/м²</span></div>
+      <div class="pline"><span class="pnum">03</span><span class="pname">Стяжка пола</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 720 ₽/м²</span></div>
+      <div class="pline"><span class="pnum">04</span><span class="pname">Штукатурка стен</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 700 ₽/м²</span></div>
+      <div class="pline"><span class="pnum">05</span><span class="pname">Электрика</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 920 ₽/точка</span></div>
+      <div class="pline"><span class="pnum">06</span><span class="pname">Сантехника</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 3 600 ₽/точка</span></div>
+      <div class="pline"><span class="pnum">07</span><span class="pname">Плитка</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 1 450 ₽/м²</span></div>
+      <div class="pline"><span class="pnum">08</span><span class="pname">Покраска</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 470 ₽/м²</span></div>
+      <div class="pline"><span class="pnum">09</span><span class="pname">Ламинат</span><span class="pdots" aria-hidden="true"></span><span class="pval">от 510 ₽/м²</span></div>
+    </div>
+    <div class="price-note">
+      <p>Материалы считаем отдельной строкой по чекам и накладным. Вывоз мусора и доставку указываем в смете до подписания.</p>
+      <a href="#calc">Пересчитать свой объём</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Этапы</div>
+        <h2>Этапы работы</h2>
+      </div>
+      <p class="sec-note">Шесть шагов. После каждого этапа присылаем фото и обновляем график.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-no">01</span>
+        <h3>Заявка</h3>
+        <p>Принимаем адрес, площадь и задачу. Назначаем дату выезда.</p>
+        <span class="step-time">1 день</span>
+      </article>
+      <article class="step">
+        <span class="step-no">02</span>
+        <h3>Замер и дефектовка</h3>
+        <p>Проверяем стены, полы, стояки и электрику. Фиксируем дефекты.</p>
+        <span class="step-time">1-2 дня</span>
+      </article>
+      <article class="step">
+        <span class="step-no">03</span>
+        <h3>Смета и график</h3>
+        <p>Собираем работы, материалы и сроки в один документ.</p>
+        <span class="step-time">2-3 дня</span>
+      </article>
+      <article class="step">
+        <span class="step-no">04</span>
+        <h3>Черновые работы</h3>
+        <p>Демонтаж, стяжка, штукатурка, электрика и сантехника.</p>
+        <span class="step-time">20-45 дней</span>
+      </article>
+      <article class="step">
+        <span class="step-no">05</span>
+        <h3>Чистовые работы</h3>
+        <p>Плитка, покраска, полы, двери и монтаж оборудования.</p>
+        <span class="step-time">15-30 дней</span>
+      </article>
+      <article class="step">
+        <span class="step-no">06</span>
+        <h3>Приёмка и гарантия</h3>
+        <p>Проверяем по чек-листу, подписываем акт и выдаём гарантию.</p>
+        <span class="step-time">1 день</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="wrap">
+    <div class="g-panel">
+      <div class="g-left">
+        <div class="g-label">Гарантия / договор</div>
+        <div class="g-num">2</div>
+        <span class="g-word">года</span>
+        <p class="g-sub">Срок действует на работы из сметы и фиксируется в договоре.</p>
+      </div>
+      <div class="g-right">
+        <h2>Гарантия по договору 2 года</h2>
+        <p>Договор фиксирует состав работ, материалы, сроки и гарантийные обязательства. Покрываем стяжку, штукатурку, электрику, сантехнику и чистовую отделку.</p>
+        <p>Заявку по гарантии принимаем по телефону, фиксируем дефект и дату выезда. Устранение дефекта по нашей работе идёт за счёт компании.</p>
+        <ul class="g-checks">
+          <li>акты скрытых работ в папке объекта</li>
+          <li>фото до и после каждого этапа</li>
+          <li>выезд по гарантийной заявке</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Контакты</div>
+        <h2>Офис и связь</h2>
+      </div>
+      <p class="sec-note">Приём заявок пн-сб 9:00-20:00. Замер и дефектовка по Владивостоку.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cblock">
+        <h3>Адрес и телефоны</h3>
+        <p class="addr">Владивосток,<br>ул. Выселковая, 12Б</p>
+        <div class="phone-list">
+          <a href="tel:+79143404666">+7 914 340-46-66</a>
+          <a href="tel:+79143403666">+7 914 340-36-66</a>
+        </div>
+        <p class="hours">пн-сб 9:00-20:00<br>заявки в мессенджерах</p>
+        <div class="c-actions">
+          <a class="btn btn-soft" href="https://wa.me/79143403666" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://t.me/+79143404666" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="cblock addr-card">
+        <div class="plate-label"><span>2ГИС / карточка</span><span>29.11.2026</span></div>
+        <div>
+          <div class="addr-big">12Б</div>
+          <div class="addr-sub">Выселковая / Владивосток</div>
+          <a class="btn btn-mint" href="https://2gis.ru/vladivostok/firm/70000001103736815" target="_blank" rel="noopener">
+            Открыть в 2ГИС
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">Код ремонта</div>
+      <p class="foot-note">Демо-сайт. Данные 2ГИС на 29.11.2026. <a href="https://2gis.ru/vladivostok/firm/70000001103736815" target="_blank" rel="noopener">Карточка компании в 2ГИС</a> · <a href="../credits.html">фото и лицензии</a>.</p>
+    </div>
+    <div class="foot-meta">
+      <div>Владивосток, ул. Выселковая, 12Б</div>
+      <div><a href="tel:+79143404666">+7 914 340-46-66</a></div>
+      <div>2026</div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Быстрые действия">
+  <a class="m-call" href="tel:+79143404666">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Позвонить
+  </a>
+  <a href="https://wa.me/79143403666" target="_blank" rel="noopener">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BASE = { rough: 4300, kosm: 8600, kap: 15200, design: 24500 };
+  var DAYS = { rough: 0.55, kosm: 0.90, kap: 1.25, design: 1.70 };
+  var TYPES = {
+    new: { label: "новостройка", mult: 1.00, days: 1.00 },
+    old: { label: "вторичка", mult: 1.10, days: 1.15 },
+    bath: { label: "санузел", mult: 1.35, days: 0.55 },
+    house: { label: "дом", mult: 1.15, days: 1.20 }
+  };
+  var LEVEL_MSG = {
+    rough: "черновая отделка",
+    kosm: "косметический ремонт",
+    kap: "капитальный ремонт",
+    design: "дизайнерский ремонт под ключ"
+  };
+
+  var range = document.getElementById("area-range");
+  var num = document.getElementById("area-num");
+  var sumEl = document.getElementById("res-sum");
+  var daysEl = document.getElementById("res-days");
+  var wa = document.getElementById("wa-link");
+  var tg = document.getElementById("tg-link");
+  var toast = document.getElementById("toast");
+  var metaArea = document.getElementById("meta-area");
+  var metaRate = document.getElementById("meta-rate");
+  var metaMult = document.getElementById("meta-mult");
+  var areaView = document.getElementById("area-view");
+  if (range === null || num === null || sumEl === null || daysEl === null || wa === null || tg === null) return;
+
+  var toastTimer = 0;
+
+  function money(n) {
+    var s = String(n);
+    var out = "";
+    var count = 0;
+    var i;
+    for (i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      count += 1;
+      if (count % 3 === 0 && i > 0) out = " " + out;
+    }
+    return out;
+  }
+
+  function checkedValue(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    if (el === null) return "";
+    return el.value;
+  }
+
+  function pluralWork(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 === 11) return "рабочих дней";
+    if (mod10 === 1) return "рабочий день";
+    if (mod10 >= 2 && mod10 <= 4 && mod100 >= 12 && mod100 <= 14) return "рабочих дней";
+    if (mod10 >= 2 && mod10 <= 4) return "рабочих дня";
+    return "рабочих дней";
+  }
+
+  function pluralApprox(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return "рабочего дня";
+    return "рабочих дней";
+  }
+
+  function current() {
+    var area = parseInt(num.value, 10);
+    if (Number.isNaN(area)) area = parseInt(range.value, 10);
+    var typeKey = checkedValue("type");
+    var levelKey = checkedValue("level");
+    if (TYPES[typeKey] === undefined || BASE[levelKey] === undefined) return null;
+    var type = TYPES[typeKey];
+    var raw = area * BASE[levelKey] * type.mult;
+    var low = Math.round(raw * 0.93 / 1000) * 1000;
+    var high = Math.round(raw * 1.07 / 1000) * 1000;
+    var days = Math.max(10, Math.round(area * DAYS[levelKey] * type.days));
+    return { area: area, typeKey: typeKey, levelKey: levelKey, low: low, high: high, days: days };
+  }
+
+  function message(d) {
+    return "Здравствуйте, Код ремонта. Считал смету на сайте: " +
+      d.area + " м², " + TYPES[d.typeKey].label + ", " + LEVEL_MSG[d.levelKey] + ". " +
+      "Ориентир " + money(d.low) + "-" + money(d.high) + " ₽, около " + d.days + " " + pluralApprox(d.days) + ". " +
+      "Адрес: Владивосток, ул. Выселковая, 12Б. Что нужно уточнить по замеру?";
+  }
+
+  function fillRange() {
+    var pct = (parseInt(range.value, 10) - 20) / 180 * 100;
+    range.style.background = "linear-gradient(to right, #6FD3C0 0%, #6FD3C0 " + pct + "%, #1C3A42 " + pct + "%, #1C3A42 100%)";
+  }
+
+  function render() {
+    var d = current();
+    if (d === null) return;
+    sumEl.textContent = "от " + money(d.low) + " до " + money(d.high) + " ₽";
+    daysEl.textContent = "≈ " + d.days + " " + pluralWork(d.days);
+    if (metaArea) metaArea.textContent = d.area + " м²";
+    if (metaRate) metaRate.textContent = money(BASE[d.levelKey]) + " ₽/м²";
+    if (metaMult) metaMult.textContent = "×" + TYPES[d.typeKey].mult.toFixed(2);
+    if (areaView) areaView.textContent = d.area + " м²";
+    wa.href = "https://wa.me/79143403666?text=" + encodeURIComponent(message(d));
+    fillRange();
+  }
+
+  function commitArea() {
+    var v = parseInt(num.value, 10);
+    if (Number.isNaN(v)) v = parseInt(range.value, 10);
+    if (v < 20) v = 20;
+    if (v > 200) v = 200;
+    num.value = String(v);
+    range.value = String(v);
+    render();
+  }
+
+  range.addEventListener("input", function () {
+    num.value = range.value;
+    render();
+  });
+
+  num.addEventListener("input", function () {
+    var v = parseInt(num.value, 10);
+    if (Number.isNaN(v)) return;
+    if (v < 20 || v > 200) return;
+    range.value = String(v);
+    render();
+  });
+
+  num.addEventListener("change", commitArea);
+  num.addEventListener("blur", commitArea);
+
+  var calc = document.getElementById("calc");
+  calc.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && t.type === "radio") render();
+  });
+
+  function fallbackCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "-1000px";
+    field.style.left = "0";
+    document.body.appendChild(field);
+    field.select();
+    try { document.execCommand("copy"); } catch (err) { }
+    document.body.removeChild(field);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      return;
+    }
+    fallbackCopy(text);
+  }
+
+  function showToast() {
+    toast.textContent = "Текст расчёта скопирован";
+    toast.classList.add("is-on");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-on");
+      toast.textContent = "";
+    }, 3200);
+  }
+
+  tg.addEventListener("click", function () {
+    var d = current();
+    if (d === null) return;
+    copyText(message(d));
+    showToast();
+  });
+
+  range.value = "60";
+  num.value = "60";
+  render();
+})();
+</script>
+</body>
+</html>
