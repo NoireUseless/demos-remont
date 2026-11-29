@@ -1336,7 +1336,7 @@ fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
           </div>
           <div class="contact-item">
             <dt>Часы</dt>
-            <dd>пн-сб 9:00-20:00</dd>
+            <dd>по записи</dd>
           </div>
           <div class="contact-item">
             <dt>Мессенджеры</dt>
@@ -1453,7 +1453,8 @@ fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
   function pluralApprox(n) {
     var mod10 = n % 10;
     var mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return "рабочего дня";
+    if (mod10 === 1 && mod100 === 11) return "рабочих дней";
+    if (mod10 === 1) return "рабочего дня";
     return "рабочих дней";
   }
 

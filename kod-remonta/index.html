@@ -1300,7 +1300,7 @@ fieldset.ctrl { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
         <div class="sec-label">Контакты</div>
         <h2>Офис и связь</h2>
       </div>
-      <p class="sec-note">Приём заявок пн-сб 9:00-20:00. Замер и дефектовка по Владивостоку.</p>
+      <p class="sec-note">Приём заявок по записи. Замер и дефектовка по Владивостоку.</p>
     </div>
     <div class="contact-grid">
       <div class="cblock">
@@ -1310,7 +1310,7 @@ fieldset.ctrl { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
           <a href="tel:+79143404666">+7 914 340-46-66</a>
           <a href="tel:+79143403666">+7 914 340-36-66</a>
         </div>
-        <p class="hours">пн-сб 9:00-20:00<br>заявки в мессенджерах</p>
+        <p class="hours">по записи<br>заявки в мессенджерах</p>
         <div class="c-actions">
           <a class="btn btn-soft" href="https://wa.me/79143403666" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn" href="https://t.me/+79143404666" target="_blank" rel="noopener">Telegram</a>
@@ -1425,7 +1425,8 @@ fieldset.ctrl { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
   function pluralApprox(n) {
     var mod10 = n % 10;
     var mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return "рабочего дня";
+    if (mod10 === 1 && mod100 === 11) return "рабочих дней";
+    if (mod10 === 1) return "рабочего дня";
     return "рабочих дней";
   }
 
